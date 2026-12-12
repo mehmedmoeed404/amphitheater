@@ -1,0 +1,6 @@
+pygame-ce>=2.5
+
+# Only needed by tools/slice_sheet.py (sprite sheet slicing):
+# pillow
+# numpy
+# scipy
