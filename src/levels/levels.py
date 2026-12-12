@@ -3,6 +3,7 @@ from typing import Callable
 
 from src.ai.base_agent import BaseAgent
 from src.ai.bfs_combat_agent import BFSCombatAgent
+from src.ai.minimax_agent import MinimaxAgent
 from src.ai.utility_astar_agent import UtilityAStarAgent
 from src.entities.hurdle import HurdleConfig
 
@@ -33,5 +34,11 @@ LEVELS = [
         sprite_folder="belisarius", color=(150, 40, 40),
         agent_factory=lambda: UtilityAStarAgent(),
         max_health=100, damage=10, speed=5,
+    ),
+    LevelConfig(
+        name="CONSTANTINE", difficulty="HARD", ai_label="MINIMAX + ALPHA-BETA",
+        sprite_folder="constantine", color=(120, 30, 40),
+        agent_factory=lambda: MinimaxAgent(depth=6),
+        max_health=110, damage=11, speed=5,
     ),
 ]
